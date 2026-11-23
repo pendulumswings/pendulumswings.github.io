@@ -55,8 +55,8 @@
                 <div class="hidden md:flex items-center space-x-6 text-sm font-medium">
                     <a href="#about" class="text-slate-300 hover:text-white transition-colors">About</a>
                     <a href="#structure" class="text-slate-300 hover:text-white transition-colors">Structure</a>
-                    <a href="resources.html" class="text-slate-300 hover:text-white transition-colors">Resources</a>
                     <a href="#audience" class="text-slate-300 hover:text-white transition-colors">For Educators</a>
+                    <a href="resources.html" class="text-slate-300 hover:text-white transition-colors">Resources</a>
                     <a href="#contact" class="text-slate-300 hover:text-white transition-colors">Contact</a>
                     <a href="https://pendulumswings.github.io/scripts.html" class="inline-flex items-center gap-1.5 rounded-lg bg-slate-800/90 px-3.5 py-2 text-sm font-semibold text-sky-300 ring-1 ring-inset ring-sky-400/40 hover:bg-slate-800 hover:text-white hover:ring-sky-400 transition-all">
                         Code Directory <span aria-hidden="true">&rarr;</span>
@@ -198,7 +198,7 @@
                         </div>
                         <h3 class="text-xl font-bold text-slate-900 mb-3">Computational Physics</h3>
                         <p class="text-slate-600 text-sm leading-relaxed">
-                            Continuous periodic systems accumulate errors rapidly. Learn to solve the exact large-angle pendulum using 4th-order Runge-Kutta (RK4) integration via hands-on Python scripts.
+                            Continuous periodic systems accumulate errors rapidly. Learn to solve the exact large-angle pendulum using symplectic integrators and 4th-order Runge-Kutta (RK4) via hands-on Python scripts.
                         </p>
                     </div>
 
@@ -222,46 +222,55 @@
                     <div>
                         <h2 class="text-3xl font-bold text-slate-900 tracking-tight mb-6">The Structure of the Journey</h2>
                         <p class="text-lg text-slate-600 mb-8 leading-relaxed">
-                            To help you pace your learning, the book is divided into three main arcs. Each theory chapter is tightly integrated with computational scripts and is immediately followed by a dedicated chapter of fully solved exercises acting as an open-ended laboratory.
+                            To help you pace your learning, the book is divided into three main arcs. Each theory chapter is tightly integrated with runnable Python notebooks and is immediately followed by a dedicated chapter of fully solved exercises acting as an open-ended laboratory.
                         </p>
                         
                         <div class="space-y-8">
+                            <!-- Part I -->
                             <div class="flex gap-4">
                                 <div class="flex-shrink-0 w-8 h-8 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center font-bold font-mono text-sm mt-1">I</div>
                                 <div>
                                     <div class="flex flex-wrap items-center gap-2.5 mb-1">
-                                        <h4 class="text-lg font-bold text-slate-900">Foundations and Simulations</h4>
+                                        <h4 class="text-lg font-bold text-slate-900">Foundations and First Simulations</h4>
                                         <span class="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-600/20">
                                             Available Now
                                         </span>
                                     </div>
-                                    <p class="text-slate-600 text-sm">We begin with AP-level concepts (kinematics, SHM, energy conservation) and push beyond them to derive exact analytical solutions. Here, we introduce our first Python scripts to visualize dynamics and phase spaces.</p>
+                                    <p class="text-slate-600 text-sm leading-relaxed">
+                                        We begin with AP-level mechanics (kinematics, SHM, energy conservation) and push beyond them to derive exact Jacobi elliptic solutions, Fourier power spectra, and rigid-body dynamics—paired with 15 fully solved exercises and our first Python visualizations.
+                                    </p>
                                 </div>
                             </div>
+
+                            <!-- Part II -->
                             <div class="flex gap-4">
                                 <div class="flex-shrink-0 w-8 h-8 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-bold font-mono text-sm mt-1">II</div>
                                 <div>
                                     <div class="flex flex-wrap items-center gap-2.5 mb-1">
-                                        <h4 class="text-lg font-bold text-slate-900">Exact Solutions and Machine Learning</h4>
-                                        <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-700 ring-1 ring-inset ring-amber-600/20">
-                                            <span class="h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse"></span>
-                                            In Progress
+                                        <h4 class="text-lg font-bold text-slate-900">Numerical Methods, Piecewise Models &amp; Machine Learning</h4>
+                                        <span class="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-600/20">
+                                            Available Now
                                         </span>
                                     </div>
-                                    <p class="text-slate-600 text-sm">Stripping away standard idealizations, we use heavier computation (RK4 integration) to solve the exact pendulum. We then take our first leap into machine learning by training Neural Networks to learn these dynamics.</p>
+                                    <p class="text-slate-600 text-sm leading-relaxed">
+                                        Stripping away standard idealizations, we analyze symplectic integrators (Euler-Cromer, Velocity Verlet) and 4th-order Runge-Kutta (RK4), explore adiabatic invariants and piecewise-linear surrogates (leading to Mathieu's equation and parametric resonance), and train JAX-based Physics-Informed Neural Networks (PINNs).
+                                    </p>
                                 </div>
                             </div>
+
+                            <!-- Part III -->
                             <div class="flex gap-4">
                                 <div class="flex-shrink-0 w-8 h-8 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-bold font-mono text-sm mt-1">III</div>
                                 <div>
                                     <div class="flex flex-wrap items-center gap-2.5 mb-1">
-                                        <h4 class="text-lg font-bold text-slate-900">Explorations in Modern Dynamics</h4>
-                                        <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-700 ring-1 ring-inset ring-amber-600/20">
-                                            <span class="h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse"></span>
-                                            In Progress
+                                        <h4 class="text-lg font-bold text-slate-900">Explorations in Modern Dynamics &amp; AI</h4>
+                                       <span class="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-600/20">
+                                            Available Now
                                         </span>
                                     </div>
-                                    <p class="text-slate-600 text-sm">With a strong foundation built, we shift to broad exploration. We investigate non-inertial reference frames, Velocity Hodographs, 1D Chaos Theory, and Physical Reservoir Computing, treating the final exercises as a creative sandbox.</p>
+                                    <p class="text-slate-600 text-sm leading-relaxed">
+                                        With a strong foundation built, we shift to broad exploration: Velocity and Acceleration Hodographs, non-inertial reference frames, hybrid jumping systems, 1D Chaos Theory, and Physical Reservoir Computing—treating the final exercises as a creative sandbox that turns a pendulum into an analog computer.
+                                    </p>
                                 </div>
                             </div>
                         </div>
@@ -450,7 +459,7 @@
                 <a href="#get-book" class="hover:text-white transition-colors">Get the Book</a>
                 <a href="https://leanpub.com/pendulumswings" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Leanpub</a>
                 <span class="text-slate-600 cursor-default" title="Print Edition Coming Soon">Amazon (Soon)</span>
-                <a href="resources.html" class="text-slate-300 hover:text-white transition-colors">Resources</a>
+                <a href="resources.html" class="hover:text-white transition-colors">Resources</a>
                 <a href="https://pendulumswings.github.io/scripts.html" class="hover:text-white transition-colors">Code Directory</a>
                 <a href="#contact" class="hover:text-white transition-colors">Contact</a>
                 <a href="https://github.com/pendulumswings/pendulumswings.github.io" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub Repository</a>
