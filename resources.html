@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resources &amp; Reference Guide — The Computational Pendulum</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Matching index.html) -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Theme Configuration (Identical to index.html) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            900: '#0c4a6e',
+                            950: '#082f49',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="antialiased bg-slate-50 text-slate-800 font-sans selection:bg-brand-500 selection:text-white flex flex-col min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <nav class="bg-slate-950/90 backdrop-blur-md sticky top-0 z-50 border-b border-slate-800 w-full">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Brand Logo linking back to index.html -->
+                <a href="index.html" class="flex items-center gap-2 group">
+                    <svg class="w-6 h-6 text-brand-500 group-hover:text-brand-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                    </svg>
+                    <span class="font-bold text-white tracking-tight text-lg">The Computational Pendulum</span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:flex items-center space-x-6 text-sm font-medium">
+                    <a href="index.html#about" class="text-slate-300 hover:text-white transition-colors">About</a>
+                    <a href="index.html#structure" class="text-slate-300 hover:text-white transition-colors">Structure</a>
+                    <a href="resources.html" class="text-sky-400 font-semibold transition-colors" aria-current="page">Resources</a>
+                    <a href="index.html#contact" class="text-slate-300 hover:text-white transition-colors">Contact</a>
+                    <a href="scripts.html" class="inline-flex items-center gap-1.5 rounded-lg bg-slate-800/90 px-3.5 py-2 text-sm font-semibold text-sky-300 ring-1 ring-inset ring-sky-400/40 hover:bg-slate-800 hover:text-white hover:ring-sky-400 transition-all">
+                        Code Directory <span aria-hidden="true">&rarr;</span>
+                    </a>
+                    <a href="index.html#get-book" class="inline-flex items-center justify-center rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-500 transition-colors">
+                        Get the Book
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
+                    class="md:hidden inline-flex items-center justify-center p-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                    <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-950 border-t border-slate-800 px-4 pt-3 pb-5 space-y-2">
+            <a href="index.html#about" class="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 hover:bg-slate-900 hover:text-white">About</a>
+            <a href="index.html#structure" class="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 hover:bg-slate-900 hover:text-white">Structure</a>
+            <a href="resources.html" class="block rounded-lg px-3 py-2.5 text-sm font-semibold text-sky-400 bg-slate-900/70">Resources</a>
+            <a href="scripts.html" class="block rounded-lg px-3 py-2.5 text-sm font-medium text-sky-300 hover:bg-slate-900 hover:text-white">Code Directory &rarr;</a>
+            <a href="index.html#contact" class="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 hover:bg-slate-900 hover:text-white">Contact</a>
+            <a href="index.html#get-book" class="block rounded-lg bg-brand-600 px-3 py-2.5 text-center text-sm font-semibold text-white hover:bg-brand-500 mt-2">Get the Book</a>
+        </div>
+    </nav>
+
+    <!-- Subpage Hero Header -->
+    <header class="relative bg-slate-950 overflow-hidden pt-16 pb-20 lg:pt-20 lg:pb-24">
+        <!-- Subtle ambient glow and grid matching index.html -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute -top-1/2 -right-1/4 w-[700px] h-[700px] rounded-full bg-brand-900/20 blur-3xl mix-blend-screen opacity-50"></div>
+            <div class="absolute -bottom-1/2 -left-1/4 w-[600px] h-[600px] rounded-full bg-indigo-900/20 blur-3xl mix-blend-screen opacity-50"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center rounded-full px-3.5 py-1 text-xs font-semibold text-brand-100 bg-brand-500/20 ring-1 ring-brand-400/50 mb-5">
+                    <span class="flex h-2 w-2 rounded-full bg-brand-400 mr-2"></span>
+                    Supplementary Materials &amp; Downloads
+                </div>
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4">
+                    Online <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-blue-300">Resources &amp; Reference Guide</span>
+                </h1>
+                <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8">
+                    Downloadable mathematical reference PDFs, Python and Google Colab setup guides, and living errata for <em class="text-slate-200 not-italic font-medium">The Computational Pendulum</em>.
+                </p>
+
+                <!-- Quick Jump Pills -->
+                <div class="flex flex-wrap gap-3">
+                    <a href="#pdfs" class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-500 transition-colors">
+                        Reference PDFs
+                    </a>
+                    <a href="#python-setup" class="inline-flex items-center gap-2 rounded-lg bg-slate-800 px-4 py-2.5 text-sm font-semibold text-slate-200 ring-1 ring-inset ring-slate-700 hover:bg-slate-700 hover:text-white transition-colors">
+                        Python &amp; Colab Setup
+                    </a>
+                    <a href="#errata" class="inline-flex items-center gap-2 rounded-lg bg-slate-800 px-4 py-2.5 text-sm font-semibold text-slate-200 ring-1 ring-inset ring-slate-700 hover:bg-slate-700 hover:text-white transition-colors">
+                        Errata &amp; Updates
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+
+        <!-- Section 1: Reference Guide & Supplementary PDFs -->
+        <section id="pdfs" class="py-16 sm:py-20 bg-white border-b border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-12">
+                    <span class="text-brand-600 font-semibold tracking-wider uppercase text-xs">Downloadable PDFs</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-1 mb-3">Reference Guide &amp; Supplementary Notes</h2>
+                    <p class="text-slate-600 max-w-2xl">
+                        To keep the printed book compact and focused, the core math/physics lookup tables and extended supplementary derivations are hosted here as free PDF downloads.
+                    </p>
+                </div>
+
+                <!-- PDF Cards Grid -->
+                <!-- TIP: Upload your PDF files into a /pdfs/ folder in your GitHub Pages repository -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                    <!-- Card 1: Featured Online Reference Guide -->
+                    <article class="bg-slate-50 rounded-2xl p-7 border-2 border-brand-500/30 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="inline-flex items-center rounded-full bg-brand-100 px-2.5 py-0.5 text-xs font-semibold text-brand-900">
+                                    Companion to Ch. 2
+                                </span>
+                                <span class="text-xs font-mono text-slate-500">PDF</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Mathematical &amp; Physics Reference Guide</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                                A concise lookup for the core identities and theorems used throughout the book—moved online for easy side-by-side reference while working through derivations.
+                            </p>
+                            <ul class="text-xs text-slate-600 space-y-1.5 mb-6">
+                                <li class="flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span>
+                                    Vector dot, cross &amp; triple products (BAC-CAB)
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span>
+                                    Trigonometric &amp; hyperbolic identities
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span>
+                                    Taylor series, binomial expansion &amp; elliptic conventions
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-2.5">
+                            <!-- Update href once you upload pdfs/reference-guide.pdf -->
+                            <a href="pdfs/reference-guide.pdf" target="_blank" rel="noopener noreferrer"
+                                class="flex-1 inline-flex justify-center items-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-500 transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                                Download PDF
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Card 2: Formula Cheat Sheet (Optional Future PDF) -->
+                    <article class="bg-slate-50 rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="inline-flex items-center rounded-full bg-slate-200/80 px-2.5 py-0.5 text-xs font-semibold text-slate-700">
+                                    Quick Lookup
+                                </span>
+                                <span class="inline-flex items-center rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-700 ring-1 ring-inset ring-amber-600/20">
+                                    Coming Soon
+                                </span>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Pendulum Formula Cheat Sheet</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                                A printable 2-page summary of exact period equations, tension formulas across libration and rotation, symplectic integrator update rules, and 1D return map thresholds.
+                            </p>
+                        </div>
+                        <div class="inline-flex justify-center items-center gap-2 rounded-xl bg-slate-200/70 px-4 py-2.5 text-sm font-semibold text-slate-500 cursor-not-allowed select-none">
+                            Available Soon
+                        </div>
+                    </article>
+
+                    <!-- Card 3: Code Directory Cross-Link -->
+                    <article class="bg-slate-900 rounded-2xl p-7 border border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between text-white">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="inline-flex items-center rounded-full bg-sky-500/15 px-2.5 py-0.5 text-xs font-semibold text-sky-300 ring-1 ring-inset ring-sky-400/30">
+                                    Chapters 2–7
+                                </span>
+                                <span class="text-xs font-mono text-slate-400">.ipynb</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Interactive Notebook Directory</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed mb-5">
+                                Looking for the runnable Python scripts, RK4/Verlet simulations, JAX PINN notebooks, and Reservoir Computing labs? Browse the full chapter-by-chapter Code Directory.
+                            </p>
+                        </div>
+                        <a href="scripts.html"
+                            class="inline-flex justify-center items-center gap-2 rounded-xl bg-sky-500/20 px-4 py-2.5 text-sm font-semibold text-sky-300 ring-1 ring-inset ring-sky-400/40 hover:bg-sky-500/30 hover:text-white transition-colors">
+                            Open Code Directory <span aria-hidden="true">&rarr;</span>
+                        </a>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Python & Google Colab Setup (Fulfilling Ch. 1 Section 5) -->
+        <section id="python-setup" class="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-12">
+                    <span class="text-brand-600 font-semibold tracking-wider uppercase text-xs">Getting Started with Code</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-1 mb-3">Python, Libraries &amp; Google Colab</h2>
+                    <p class="text-slate-600 max-w-2xl">
+                        Recommended tutorials and zero-setup cloud environments referenced in Chapter 1 so you can start running simulations in seconds.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Colab Card -->
+                    <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm">
+                        <div class="w-10 h-10 bg-amber-100 rounded-xl flex items-center justify-center mb-4 text-amber-700 font-mono font-bold text-sm">
+                            CO
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Zero-Setup: Google Colab</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Every notebook in the book runs directly in Google Colab with <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">NumPy</code>, <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">SciPy</code>, <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">Matplotlib</code>, and <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">JAX</code> pre-installed.
+                        </p>
+                        <a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-500">
+                            Launch Google Colab <span aria-hidden="true">&nearr;</span>
+                        </a>
+                    </div>
+
+                    <!-- Python Tutorials Card -->
+                    <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm">
+                        <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center mb-4 text-blue-700 font-mono font-bold text-sm">
+                            PY
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Recommended Python Tutorials</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            New to Python or scientific arrays? These free official guides cover everything needed for the book's scripts:
+                        </p>
+                        <ul class="space-y-2 text-sm font-medium">
+                            <li>
+                                <a href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:text-brand-500">
+                                    Official Python 3 Tutorial &nearr;
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://numpy.org/doc/stable/user/absolute_beginners.html" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:text-brand-500">
+                                    NumPy: The Absolute Basics &nearr;
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://jax.readthedocs.io/en/latest/quickstart.html" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:text-brand-500">
+                                    JAX Quickstart Guide &nearr;
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Local Setup Card -->
+                    <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm">
+                        <div class="w-10 h-10 bg-emerald-100 rounded-xl flex items-center justify-center mb-4 text-emerald-700 font-mono font-bold text-sm">
+                            &gt;_
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Running Locally</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Prefer running notebooks offline on your own laptop? Install JupyterLab and the scientific stack in one command:
+                        </p>
+                        <div class="bg-slate-900 rounded-xl p-3 font-mono text-xs text-sky-300 overflow-x-auto">
+                            <code>pip install numpy scipy matplotlib jax jupyterlab</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Living Errata & Updates -->
+        <section id="errata" class="py-16 sm:py-20 bg-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10">
+                    <span class="text-brand-600 font-semibold tracking-wider uppercase text-xs">Living Changelog</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-1 mb-3">Errata &amp; Book Updates</h2>
+                    <p class="text-slate-600">
+                        Corrections, clarifications, and newly added supplementary notes will be logged here by chapter.
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900">Current Status</h3>
+                            <p class="text-sm text-slate-600 mt-0.5">No errata reported yet for the current edition.</p>
+                        </div>
+                        <a href="index.html#contact" class="inline-flex justify-center items-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-500 transition-colors whitespace-nowrap">
+                            Report a Typo or Issue
+                        </a>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-4">
+                        Leanpub readers automatically receive free updated PDFs whenever corrections or new chapters are released.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer (Matching index.html) -->
+    <footer class="bg-slate-950 py-12 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <a href="index.html" class="flex items-center gap-2">
+                <svg class="w-6 h-6 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                </svg>
+                <span class="font-bold text-white tracking-tight">The Computational Pendulum</span>
+            </a>
+
+            <div class="flex flex-wrap justify-center gap-6 text-sm text-slate-400 font-medium">
+                <a href="index.html#get-book" class="hover:text-white transition-colors">Get the Book</a>
+                <a href="https://leanpub.com/pendulumswings" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Leanpub</a>
+                <a href="resources.html" class="text-sky-400 hover:text-white transition-colors">Resources</a>
+                <a href="scripts.html" class="hover:text-white transition-colors">Code Directory</a>
+                <a href="index.html#contact" class="hover:text-white transition-colors">Contact</a>
+                <a href="https://github.com/pendulumswings/pendulumswings.github.io" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub Repository</a>
+            </div>
+
+            <p class="text-slate-500 text-sm">
+                &copy; 2026 Horos Kyklos. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Lightweight Mobile Navigation Toggle -->
+    <script>
+        (function () {
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+
+            if (menuBtn && mobileMenu) {
+                menuBtn.addEventListener('click', function () {
+                    const isHidden = mobileMenu.classList.toggle('hidden');
+                    menuBtn.setAttribute('aria-expanded', String(!isHidden));
+                    if (iconOpen && iconClose) {
+                        iconOpen.classList.toggle('hidden', !isHidden);
+                        iconClose.classList.toggle('hidden', isHidden);
+                    }
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
