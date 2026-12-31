@@ -57,6 +57,7 @@
 </head>
 <body class="antialiased min-h-screen flex flex-col">
 
+    <!-- Top Navigation Bar -->
     <nav class="bg-slate-950/90 backdrop-blur-md sticky top-0 z-50 border-b border-slate-800 w-full">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
@@ -65,28 +66,52 @@
                     <span class="font-bold text-white group-hover:text-sky-300 tracking-tight text-lg transition-colors">The Computational Pendulum</span>
                 </a>
                 <div class="flex items-center space-x-4 sm:space-x-6 text-sm font-medium">
-                    <a href="index.html#about" class="text-slate-300 hover:text-white transition-colors">About</a>
-                    <a href="index.html#structure" class="hidden sm:inline text-slate-300 hover:text-white transition-colors">Structure</a>
-                    <a href="index.html#get-book" class="text-slate-300 hover:text-white transition-colors">Get the Book</a>
+                    <a href="index.html#about" class="hidden sm:inline text-slate-300 hover:text-white transition-colors">About</a>
+                    <a href="index.html#structure" class="hidden md:inline text-slate-300 hover:text-white transition-colors">Structure</a>
+                    <a href="resources.html" class="text-slate-300 hover:text-white transition-colors">Resources</a>
+                    <a href="index.html#get-book" class="inline-flex items-center justify-center rounded-lg bg-brand-600 px-3.5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-500 transition-colors">Get the Book</a>
                 </div>
             </div>
         </div>
     </nav>
 
+    <!-- Page Header -->
     <header class="bg-white border-b border-slate-200 shadow-sm pt-10 pb-8 px-4 sm:px-6 lg:px-8">
         <div class="max-w-6xl mx-auto">
             <div class="flex items-center gap-3 mb-2">
                 <svg class="w-8 h-8 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
                 <h1 class="text-3xl font-bold text-slate-900 tracking-tight">The Computational Pendulum</h1>
             </div>
-            <h2 class="text-xl font-medium text-slate-500 mb-6">Master Code Directory</h2>
-            <p class="text-slate-600 max-w-3xl leading-relaxed">
+            <h2 class="text-xl font-medium text-slate-500 mb-5">Master Code Directory</h2>
+            <p class="text-slate-600 max-w-3xl leading-relaxed mb-6">
                 Welcome to the companion code repository. This page organizes all Python scripts referenced throughout the textbook. 
-                For the best learning experience, you can view the raw code on <strong>GitHub</strong> or launch the scripts directly in an interactive <strong>Google Colab</strong> notebook environment.
+                For the best learning experience, you can view the raw code on <strong>GitHub</strong>, launch the scripts directly in an interactive <strong>Google Colab</strong> notebook environment, or download the complete printable <strong>Code Appendix PDF</strong>.
             </p>
+
+            <!-- Quick Downloads & Companion Links Bar -->
+            <div class="flex flex-wrap items-center gap-3">
+                <!-- Direct link matching https://pendulumswings.github.io/code.pdf referenced in the book -->
+                <a href="code.pdf" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-500 transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    <span>Download Complete Code Appendix (PDF)</span>
+                </a>
+                <a href="https://github.com/pendulumswings/pendulumswings.github.io/archive/refs/heads/main.zip"
+                    class="inline-flex items-center gap-2 rounded-xl bg-slate-100 px-4 py-2.5 text-sm font-semibold text-slate-700 border border-slate-200 hover:bg-slate-200 hover:text-slate-900 transition-colors">
+                    <span>Download ZIP Archive &darr;</span>
+                </a>
+                <a href="resources.html"
+                    class="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-brand-600 border border-slate-200 hover:bg-brand-50 hover:border-brand-300 transition-colors">
+                    <span>Reference PDFs &amp; Setup</span>
+                    <span aria-hidden="true">&rarr;</span>
+                </a>
+            </div>
         </div>
     </header>
 
+    <!-- Main Directory Table -->
     <main class="flex-grow py-12 px-4 sm:px-6 lg:px-8">
         <div class="max-w-6xl mx-auto">
             
@@ -100,1029 +125,30 @@
                                 <th class="px-6 py-4 text-right whitespace-nowrap">Actions</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-100 text-sm text-slate-700">
-                        
-                            <!-- Chapter 2 Header (Now Clickable) -->
-                            <tr class="bg-brand-50 border-b border-brand-100 chapter-header cursor-pointer select-none hover:bg-brand-100/50 transition-colors" onclick="toggleChapter(this)">
-                                <td colspan="3" class="px-6 py-3 font-semibold text-brand-900">
-                                    <div class="flex items-center justify-between">
-                                        <span>Part I: Foundations — Chapter 2: Pendulum Fundamentals</span>
-                                        <svg class="w-5 h-5 text-brand-500 chevron-icon transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                                    </div>
-                                </td>
-                            </tr>
-                            
-                            <!-- Chapter 2 Scripts -->
-                            <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter2/energy_phase.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                   Energy and Phase Space for the Simple Pendulum
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter2/energy_phase.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter2/energy_phase.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter2/small_angle_tension.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                   Pendulum Tension in the small angle limit
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter2/small_angle_tension.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter2/small_angle_tension.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter2/exact_vs_small_angle.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                    Comparison of angle exact solution with the small angle approximation
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter2/exact_vs_small_angle.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter2/exact_vs_small_angle.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter2/exact_pendulum_period.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                   Period T of the simple pendulum: Exact vs small angle and oscillation and rotation cases
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter2/exact_pendulum_period.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter2/exact_pendulum_period.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter2/relative_power.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                   Relative Power harmonic contribution for the simple pendulum oscillations
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter2/relative_power.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter2/relative_power.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter2/relative_power_oscillation_rotation.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                   Comparison of Relative Power harmonic contribution for oscillations vs rotations of the simple pendulum.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter2/relative_power_oscillation_rotation.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter2/relative_power_oscillation_rotation.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                            
-                            <!-- Chapter 3 Header (Now Clickable) -->
-                            <tr class="bg-brand-50 border-t border-b border-brand-100 chapter-header cursor-pointer select-none hover:bg-brand-100/50 transition-colors" onclick="toggleChapter(this)">
-                                <td colspan="3" class="px-6 py-3 font-semibold text-brand-900">
-                                    <div class="flex items-center justify-between">
-                                        <span>Part I: Foundations — Chapter 3: Chapter 2 Exercises</span>
-                                        <svg class="w-5 h-5 text-brand-500 chevron-icon transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                                    </div>
-                                </td>
-                            </tr>
-                            
-                            <!-- Chapter 3 Scripts -->
-                            <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter3/artist_trapeze_velocity.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                   Trapeze Artist Forward Velocity vs Bar Final Swing Direction
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter3/artist_trapeze_velocity.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter3/artist_trapeze_velocity.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter3/wrecking_ball.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                   Wrecking ball: &theta;<sub>f</sub> as a function of &theta;<sub>0</sub> for several values of k/W
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter3/wrecking_ball.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter3/wrecking_ball.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter3/pendulum_detachment_trajectories.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                   Trajectories of the detached pendulum CM and rotation about the CM
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter3/pendulum_detachment_trajectories.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter3/pendulum_detachment_trajectories.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter3/pendulum_detachment_momentum.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                   Rate of Change of Total Angular Momentum in Free-Flight for each detached pendulum
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter3/pendulum_detachment_momentum.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter3/pendulum_detachment_momentum.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter3/pivoting_rod_phase_space.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                   Comparison of the phase space of a uniform rigid rod with the one for a simple pendulum.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter3/pivoting_rod_phase_space.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter3/pivoting_rod_phase_space.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter3/pivoting_rod_bending.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                   Distribution of the internal shear force V(x) and bending moment M(x) along the length of the falling rod.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter3/pivoting_rod_bending.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter3/pivoting_rod_bending.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter3/pendulum_wrapping_around_peg.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                   Exact wrapping time vs upper and lower bound times.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter3/pendulum_wrapping_around_peg.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter3/pendulum_wrapping_around_peg.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter3/small_mass_hanging_motion.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                   Radial Oscillations vs Rotational Motion of  𝑚  under small oscillations of  𝑚2.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter3/small_mass_hanging_motion.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter3/small_mass_hanging_motion.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter3/small_mass_hanging_motion_large_period.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                   Radial oscillation period of m under large oscillations of m2. Comparison with Radial oscillation period of m under small oscillations of m2.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter3/small_mass_hanging_motion_large_period.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter3/small_mass_hanging_motion_large_period.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter3/mass_hanging_motion_large_trajectory.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                   Radial Oscillations vs Rotational Motion of m under large oscillations of m2.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter3/mass_hanging_motion_large_trajectory.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter3/mass_hanging_motion_large_trajectory.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter3/angled_strike.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                   Snap time, snap angle and maximum angle of oscillation vs angle.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter3/angled_strike.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter3/angled_strike.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter3/pendulum_bug_small_frequency.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                   Pendulum frequency as the Bug Crawls Outward (slow bug, small angle approximation).
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter3/pendulum_bug_small_frequency.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter3/pendulum_bug_small_frequency.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter3/pendulum_bug_small_angle_max.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                   Normalized Maximum Pendulum Angle as the Bug Crawls Outward (slow bug, small angle approximation).
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter3/pendulum_bug_small_angle_max.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter3/pendulum_bug_small_angle_max.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-
-                             <!-- Chapter 4 Header (Part II) - Now Clickable -->
-                            <tr class="bg-amber-50 border-t border-b border-amber-200 chapter-header cursor-pointer select-none hover:bg-amber-100/50 transition-colors" onclick="toggleChapter(this)">
-                                <td colspan="3" class="px-6 py-3 font-semibold text-amber-900">
-                                    <div class="flex items-center justify-between">
-                                        <span>Part II: Approximations — Chapter 4: Pendulum Approximations</span>
-                                        <svg class="w-5 h-5 text-amber-600 chevron-icon transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                                    </div>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter4/euler_cromer_exact.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                   Simple Pendulum solution comparison: Euler, Cromer and Exact.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter4/euler_cromer_exact.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter4/euler_cromer_exact.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter4/verlet_cromer_exact.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                   Simple Pendulum solution comparison: Verlet, Cromer and Exact.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter4/verlet_cromer_exact.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter4/verlet_cromer_exact.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter4/period_cromer.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                   Period of simple pendulum computed by Cromer’s method and compared to Exact and small angle period.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter4/period_cromer.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter4/period_cromer.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter4/pendulum_bug_slow_exploration.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                   Numerical Exploration of the bug on a pendulum equation of motion in the Slow Approximation via 4th order Runge-Kutta.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter4/pendulum_bug_slow_exploration.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter4/pendulum_bug_slow_exploration.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter4/pinn_1_hidden_layer.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                   1 Hidden Layer PINN to solve the pendulum equation for the first  5  secs. Drop angle is  𝜋/4=45∘  from rest.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter4/pinn_1_hidden_layer.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter4/pinn_1_hidden_layer.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter4/pinn_1_hidden_layer_time_break.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                   1 Hidden Layer PINN to solve the pendulum equation for the first  25  secs using  5  secs domain decomposition. Drop angle is  𝜋/4=45∘.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter4/pinn_1_hidden_layer_time_break.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter4/pinn_1_hidden_layer_time_break.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter4/pinn_1_hidden_layer_time_break_microstepping.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                   1 Hidden Layer PINN to solve the pendulum equation for the first 25 secs using 1 sec microstepping and hardened constraints. Drop angle is π/4 = 45◦ from rest.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter4/pinn_1_hidden_layer_time_break_microstepping.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter4/pinn_1_hidden_layer_time_break_microstepping.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter4/pinn_1_hidden_layer_15secs_150000fun.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                   1 Hidden Layer PINN to solve the pendulum equation for the first 15 secs using increased maxfun=150,000. Drop angle is π/4 = 45◦ from rest.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter4/pinn_1_hidden_layer_15secs_150000fun.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter4/pinn_1_hidden_layer_15secs_150000fun.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                              <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter4/pinn_1_hidden_layer_jax.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                   Nonlinear Pendulum (25s): JAX 1-Layer PINN vs Exact vs Linear.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter4/pinn_1_hidden_layer_jax.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter4/pinn_1_hidden_layer_jax.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter4/pinn_2_hidden_layer_jax.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                   2 Hidden Layer PINN to solve the pendulum equation for the first  25  secs using JAX. Drop angle is  𝜋/4=45∘  from rest
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter4/pinn_2_hidden_layer_jax.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter4/pinn_2_hidden_layer_jax.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter4/pinn_1_2_hidden_layer_scaled_jax.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                   Comparison of 1, 2 hidden layer PINN solution with exact and small angle approximation. Drop angle is  𝜋/4=45∘
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter4/pinn_1_2_hidden_layer_scaled_jax.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter4/pinn_1_2_hidden_layer_scaled_jax.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter4/pinn_2_hidden_layer_sequential_jax.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                    2 layer PINN solution to the pendulum equation in the [0,50sec] range using sequential PINNs at 10 secs intervals.. Drop angle is  𝜋/4=45∘
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter4/pinn_2_hidden_layer_sequential_jax.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter4/pinn_2_hidden_layer_sequential_jax.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                            <!-- Chapter 5 Header (Part II) - Now Clickable -->
-                            <tr class="bg-amber-50 border-t border-b border-amber-200 chapter-header cursor-pointer select-none hover:bg-amber-100/50 transition-colors" onclick="toggleChapter(this)">
-                                <td colspan="3" class="px-6 py-3 font-semibold text-amber-900">
-                                    <div class="flex items-center justify-between">
-                                        <span>Part II: Approximations — Chapter 5: Chapter 4 Exercises</span>
-                                        <svg class="w-5 h-5 text-amber-600 chevron-icon transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                                    </div>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter5/mean_tension_libration.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                    Average pendulum tension in the libration regime ( 0∘<𝜃<180∘ ).
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter5/mean_tension_libration.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter5/mean_tension_libration.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter5/mean_tension_overall.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                    Average pendulum tension in the libration and rotation regimes ( 0∘<𝜃<360∘ ).
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter5/mean_tension_overall.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter5/mean_tension_overall.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter5/angle_deception.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                    Euler-Cromer and Velocity Verlet descent time from rest compared.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter5/angle_deception.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter5/angle_deception.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter5/magic_kick.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                    The Magic Kick: Shifting  𝛽𝑐  by Adding Initial Velocity.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter5/magic_kick.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter5/magic_kick.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter5/pendulum_bug_work.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                    Verification of the Work-Energy Theorem Across All Behavioral Regimes (small angle, oscillation, rotation). Slow bug motion.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter5/pendulum_bug_work.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter5/pendulum_bug_work.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter5/pendulum_bug_oscillation_rotation_slow.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                    Transition from rotation to oscillation (and back).
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter5/pendulum_bug_oscillation_rotation_slow.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter5/pendulum_bug_oscillation_rotation_slow.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter5/mathieu_tongues.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                    STRUTT DIAGRAM (Parametric Resonance Tongues for Mathieu's Equation).
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter5/mathieu_tongues.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter5/mathieu_tongues.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter5/pinn_pendulum_gravity.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                    Using 2 hidden layer PINN to find planet gravity from pendulum angle measurements.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter5/pinn_pendulum_gravity.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter5/pinn_pendulum_gravity.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter5/pinn_pendulum_damping.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                    Finding rusty pivot damping using 2 hidden layer PINN.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter5/pinn_pendulum_damping.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter5/pinn_pendulum_damping.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter5/pinn_drop.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                    Discovering the trajectory of an object via 2 hidden layer PINN.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter5/pinn_drop.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter5/pinn_drop.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter5/pinn_pendulum_period.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                    Discovering the period of a pendulum dropped from  𝜃0=150∘  via a 2 hidden layer PINN.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter5/pinn_pendulum_period.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter5/pinn_pendulum_period.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                            <!-- Chapter 6 Header (Part III) - Now Clickable -->
-                            <tr class="bg-purple-50 border-t border-b border-purple-200 chapter-header cursor-pointer select-none hover:bg-purple-100/50 transition-colors" onclick="toggleChapter(this)">
-                                <td colspan="3" class="px-6 py-3 font-semibold text-purple-900">
-                                    <div class="flex items-center justify-between">
-                                        <span>Part III: Explorations — Chapter 6: Pendulum Explorations</span>
-                                        <svg class="w-5 h-5 text-purple-600 chevron-icon transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                                    </div>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter6/velocity_hodograph.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                    Simple Pendulum Velocity Hodograph.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter6/velocity_hodograph.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter6/velocity_hodograph.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter6/pendulum_jumping_cases_1_2.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                    Parametric Pumping and Active Damping of a pendulum via a jumping bug.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter6/pendulum_jumping_cases_1_2.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter6/pendulum_jumping_cases_1_2.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter6/chaotic_1d_parallel_bug_explorer.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                    Exploration of the 1D parallel bug jump behavior using tools to diagnose chaotic and non chaotic behavior of the pendulum.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter6/chaotic_1d_parallel_bug_explorer.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter6/chaotic_1d_parallel_bug_explorer.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter6/reservoir_1d_bug_lab.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                    The Temporal XOR Gate, Wave Physics — Turning a Sine Wave into a 90◦-Shifted Cosine AND a Double-Frequency Wave, Engineering Control — A 2-Step Nonlinear Echo Filter (Polynomial Memory Task) solved using 1D jump bug on a pendulum reservoir computer.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter6/reservoir_1d_bug_lab.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter6/reservoir_1d_bug_lab.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                            <!-- Chapter 7 Header (Part III) - Now Clickable -->
-                            <tr class="bg-purple-50 border-t border-b border-purple-200 chapter-header cursor-pointer select-none hover:bg-purple-100/50 transition-colors" onclick="toggleChapter(this)">
-                                <td colspan="3" class="px-6 py-3 font-semibold text-purple-900">
-                                    <div class="flex items-center justify-between">
-                                        <span>Part III: Explorations — Chapter 7: Chapter 6 Exercises</span>
-                                        <svg class="w-5 h-5 text-purple-600 chevron-icon transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                                    </div>
-                                </td>
-                            </tr>
-                               <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter7/acceleration_hodograph.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                    Simple Pendulum Acceleration Hodograph.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter7/acceleration_hodograph.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter7/acceleration_hodograph.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter7/pendulum_elevator_trajectories.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                    Pendulum Trajectories in an Accelerating Elevator.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter7/pendulum_elevator_trajectories.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter7/pendulum_elevator_trajectories.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter7/pendulum_train_trajectories.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                    Pendulum Trajectories in a Horizontally Accelerating Train.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter7/pendulum_train_trajectories.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter7/pendulum_train_trajectories.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter7/jumping_pendulum_energy_vs_time.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                    Jumping Pendulum Energy vs Time.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter7/jumping_pendulum_energy_vs_time.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter7/jumping_pendulum_energy_vs_time.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter7/jumping_pendulum_return_maps.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                    Jumping Pendulum Return Map comparison.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter7/jumping_pendulum_return_maps.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter7/jumping_pendulum_return_maps.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter7/jumping_pendulum_phase_space.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                    Jumping Pendulum Phase space.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter7/jumping_pendulum_phase_space.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter7/jumping_pendulum_phase_space.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter7/jumping_pendulum_real_trajectories.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                    Jumping Pendulum Spatial Trajectories.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter7/jumping_pendulum_real_trajectories.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter7/jumping_pendulum_real_trajectories.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter7/jumping_pendulum_soft_hard.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                    Jumping Pendulum Spatial Trajectories Soft vs Stiff Strings.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter7/jumping_pendulum_soft_hard.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter7/jumping_pendulum_soft_hard.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter7/pendulum_jumping_bug_5_regimes.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                    Jumping Bug 5 motions.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter7/pendulum_jumping_bug_5_regimes.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter7/pendulum_jumping_bug_5_regimes.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter7/mechanism_1_sawtooth_bug_explorer.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                    Chaos and the 8 Threshold-Switched Jumping Bug motions.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter7/mechanism_1_sawtooth_bug_explorer.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter7/mechanism_1_sawtooth_bug_explorer.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter7/ballistic_2d_jump_simulation.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                    True 2D Ballistic Jumping Bug Simulation.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter7/ballistic_2d_jump_simulation.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter7/ballistic_2d_jump_simulation.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter7/jumping_bug_chaos_dashboard.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                    1D & 2D Maps for Parallel and Ballistic Jumping Bugs Simulation.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter7/jumping_bug_chaos_dashboard.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter7/jumping_bug_chaos_dashboard.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
-                                    scripts/chapter7/reservoir_1d_physics_exercises_lab.ipynb
-                                </td>
-                                <td class="px-6 py-4">
-                                    1D bug reservoir computer exercises lab.
-                                </td>
-                                <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter7/reservoir_1d_physics_exercises_lab.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                                    </a>
-                                    <a href="https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/scripts/chapter7/reservoir_1d_physics_exercises_lab.ipynb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>
-                                    </a>
-                                </td>
-                            </tr>
-                        </tbody>
+                        <!-- Rows populated dynamically from the CHAPTERS data array below -->
+                        <tbody id="scripts-tbody" class="divide-y divide-slate-100 text-sm text-slate-700"></tbody>
                     </table>
                 </div>
             </div>
 
+            <!-- Legend & Bottom Download Links -->
             <div class="mt-8 text-sm text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-4 bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
                 <div class="flex flex-wrap items-center justify-center sm:justify-start gap-y-2">
                     <strong class="mr-2 text-slate-700">Legend:</strong> 
                     <span class="inline-flex items-center mr-4"><svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg> View Repository</span>
                     <span class="inline-flex items-center"><svg class="w-4 h-4 mr-1 text-orange-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg> Run Google Colab</span>
                 </div>
-                <a href="https://github.com/pendulumswings/pendulumswings.github.io/archive/refs/heads/main.zip" class="text-brand-600 hover:text-brand-800 font-medium hover:underline">Download ZIP archive &darr;</a>
+                <div class="flex flex-wrap items-center justify-center gap-4">
+                    <a href="code.pdf" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:text-brand-800 font-medium hover:underline">Code Appendix (PDF) &darr;</a>
+                    <span class="text-slate-300">|</span>
+                    <a href="https://github.com/pendulumswings/pendulumswings.github.io/archive/refs/heads/main.zip" class="text-brand-600 hover:text-brand-800 font-medium hover:underline">Download ZIP archive &darr;</a>
+                </div>
             </div>
             
         </div>
     </main>
 
+    <!-- Footer (Synced with index.html and resources.html) -->
     <footer class="bg-slate-950 py-10 border-t border-slate-900 mt-auto">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-6">
             <a href="index.html" class="flex items-center gap-2 group">
@@ -1133,6 +159,9 @@
             <div class="flex flex-wrap justify-center gap-6 text-sm text-slate-400 font-medium">
                 <a href="index.html" class="hover:text-white transition-colors">&larr; Main Landing Page</a>
                 <a href="index.html#get-book" class="hover:text-white transition-colors">Get the Book</a>
+                <a href="https://leanpub.com/pendulumswings" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Leanpub</a>
+                <a href="https://www.amazon.com/dp/B0HXHN5ZXF" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Amazon</a>
+                <a href="resources.html" class="hover:text-white transition-colors">Resources</a>
                 <a href="index.html#contact" class="hover:text-white transition-colors">Contact</a>
                 <a href="https://github.com/pendulumswings/pendulumswings.github.io" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub Repository</a>
             </div>
@@ -1144,21 +173,188 @@
     </footer>
 
     <script>
+        // Repository base URLs for GitHub and Google Colab
+        const GITHUB_BASE = 'https://github.com/pendulumswings/pendulumswings.github.io/blob/main/';
+        const COLAB_BASE = 'https://colab.research.google.com/github/pendulumswings/pendulumswings.github.io/blob/main/';
+
+        // Color themes matching Part I (brand), Part II (amber), and Part III (purple)
+        const THEMES = {
+            brand: {
+                row: 'bg-brand-50 border-t border-b border-brand-100 hover:bg-brand-100/50',
+                text: 'text-brand-900',
+                icon: 'text-brand-500'
+            },
+            amber: {
+                row: 'bg-amber-50 border-t border-b border-amber-200 hover:bg-amber-100/50',
+                text: 'text-amber-900',
+                icon: 'text-amber-600'
+            },
+            purple: {
+                row: 'bg-purple-50 border-t border-b border-purple-200 hover:bg-purple-100/50',
+                text: 'text-purple-900',
+                icon: 'text-purple-600'
+            }
+        };
+
+        // Complete list of chapters and Python notebooks (Chapters 2–7)
+        const CHAPTERS = [
+            {
+                title: 'Part I: Foundations — Chapter 2: Pendulum Fundamentals',
+                theme: 'brand',
+                scripts: [
+                    ['scripts/chapter2/energy_phase.ipynb', 'Energy and Phase Space for the Simple Pendulum'],
+                    ['scripts/chapter2/small_angle_tension.ipynb', 'Pendulum Tension in the small angle limit'],
+                    ['scripts/chapter2/exact_vs_small_angle.ipynb', 'Comparison of angle exact solution with the small angle approximation'],
+                    ['scripts/chapter2/exact_pendulum_period.ipynb', 'Period T of the simple pendulum: Exact vs small angle and oscillation and rotation cases'],
+                    ['scripts/chapter2/relative_power.ipynb', 'Relative Power harmonic contribution for the simple pendulum oscillations'],
+                    ['scripts/chapter2/relative_power_oscillation_rotation.ipynb', 'Comparison of Relative Power harmonic contribution for oscillations vs rotations of the simple pendulum.']
+                ]
+            },
+            {
+                title: 'Part I: Foundations — Chapter 3: Chapter 2 Exercises',
+                theme: 'brand',
+                scripts: [
+                    ['scripts/chapter3/artist_trapeze_velocity.ipynb', 'Trapeze Artist Forward Velocity vs Bar Final Swing Direction'],
+                    ['scripts/chapter3/wrecking_ball.ipynb', 'Wrecking ball: &theta;<sub>f</sub> as a function of &theta;<sub>0</sub> for several values of k/W'],
+                    ['scripts/chapter3/pendulum_detachment_trajectories.ipynb', 'Trajectories of the detached pendulum CM and rotation about the CM'],
+                    ['scripts/chapter3/pendulum_detachment_momentum.ipynb', 'Rate of Change of Total Angular Momentum in Free-Flight for each detached pendulum'],
+                    ['scripts/chapter3/pivoting_rod_phase_space.ipynb', 'Comparison of the phase space of a uniform rigid rod with the one for a simple pendulum.'],
+                    ['scripts/chapter3/pivoting_rod_bending.ipynb', 'Distribution of the internal shear force V(x) and bending moment M(x) along the length of the falling rod.'],
+                    ['scripts/chapter3/pendulum_wrapping_around_peg.ipynb', 'Exact wrapping time vs upper and lower bound times.'],
+                    ['scripts/chapter3/small_mass_hanging_motion.ipynb', 'Radial Oscillations vs Rotational Motion of m under small oscillations of m<sub>2</sub>.'],
+                    ['scripts/chapter3/small_mass_hanging_motion_large_period.ipynb', 'Radial oscillation period of m under large oscillations of m<sub>2</sub>. Comparison with Radial oscillation period of m under small oscillations of m<sub>2</sub>.'],
+                    ['scripts/chapter3/mass_hanging_motion_large_trajectory.ipynb', 'Radial Oscillations vs Rotational Motion of m under large oscillations of m<sub>2</sub>.'],
+                    ['scripts/chapter3/angled_strike.ipynb', 'Snap time, snap angle and maximum angle of oscillation vs angle.'],
+                    ['scripts/chapter3/pendulum_bug_small_frequency.ipynb', 'Pendulum frequency as the Bug Crawls Outward (slow bug, small angle approximation).'],
+                    ['scripts/chapter3/pendulum_bug_small_angle_max.ipynb', 'Normalized Maximum Pendulum Angle as the Bug Crawls Outward (slow bug, small angle approximation).']
+                ]
+            },
+            {
+                title: 'Part II: Approximations — Chapter 4: Pendulum Approximations',
+                theme: 'amber',
+                scripts: [
+                    ['scripts/chapter4/euler_cromer_exact.ipynb', 'Simple Pendulum solution comparison: Euler, Cromer and Exact.'],
+                    ['scripts/chapter4/verlet_cromer_exact.ipynb', 'Simple Pendulum solution comparison: Verlet, Cromer and Exact.'],
+                    ['scripts/chapter4/period_cromer.ipynb', 'Period of simple pendulum computed by Cromer’s method and compared to Exact and small angle period.'],
+                    ['scripts/chapter4/pendulum_bug_slow_exploration.ipynb', 'Numerical Exploration of the bug on a pendulum equation of motion in the Slow Approximation via 4th order Runge-Kutta.'],
+                    ['scripts/chapter4/pinn_1_hidden_layer.ipynb', '1 Hidden Layer PINN to solve the pendulum equation for the first 5 secs. Drop angle is &pi;/4 = 45&deg; from rest.'],
+                    ['scripts/chapter4/pinn_1_hidden_layer_time_break.ipynb', '1 Hidden Layer PINN to solve the pendulum equation for the first 25 secs using 5 secs domain decomposition. Drop angle is &pi;/4 = 45&deg;.'],
+                    ['scripts/chapter4/pinn_1_hidden_layer_time_break_microstepping.ipynb', '1 Hidden Layer PINN to solve the pendulum equation for the first 25 secs using 1 sec microstepping and hardened constraints. Drop angle is &pi;/4 = 45&deg; from rest.'],
+                    ['scripts/chapter4/pinn_1_hidden_layer_15secs_150000fun.ipynb', '1 Hidden Layer PINN to solve the pendulum equation for the first 15 secs using increased maxfun=150,000. Drop angle is &pi;/4 = 45&deg; from rest.'],
+                    ['scripts/chapter4/pinn_1_hidden_layer_jax.ipynb', 'Nonlinear Pendulum (25s): JAX 1-Layer PINN vs Exact vs Linear.'],
+                    ['scripts/chapter4/pinn_2_hidden_layer_jax.ipynb', '2 Hidden Layer PINN to solve the pendulum equation for the first 25 secs using JAX. Drop angle is &pi;/4 = 45&deg; from rest.'],
+                    ['scripts/chapter4/pinn_1_2_hidden_layer_scaled_jax.ipynb', 'Comparison of 1, 2 hidden layer PINN solution with exact and small angle approximation. Drop angle is &pi;/4 = 45&deg;.'],
+                    ['scripts/chapter4/pinn_2_hidden_layer_sequential_jax.ipynb', '2 layer PINN solution to the pendulum equation in the [0, 50 sec] range using sequential PINNs at 10 secs intervals. Drop angle is &pi;/4 = 45&deg;.']
+                ]
+            },
+            {
+                title: 'Part II: Approximations — Chapter 5: Chapter 4 Exercises',
+                theme: 'amber',
+                scripts: [
+                    ['scripts/chapter5/mean_tension_libration.ipynb', 'Average pendulum tension in the libration regime (0&deg; &lt; &theta; &lt; 180&deg;).'],
+                    ['scripts/chapter5/mean_tension_overall.ipynb', 'Average pendulum tension in the libration and rotation regimes (0&deg; &lt; &theta; &lt; 360&deg;).'],
+                    ['scripts/chapter5/angle_deception.ipynb', 'Euler-Cromer and Velocity Verlet descent time from rest compared.'],
+                    ['scripts/chapter5/magic_kick.ipynb', 'The Magic Kick: Shifting &beta;<sub>c</sub> by Adding Initial Velocity.'],
+                    ['scripts/chapter5/pendulum_bug_work.ipynb', 'Verification of the Work-Energy Theorem Across All Behavioral Regimes (small angle, oscillation, rotation). Slow bug motion.'],
+                    ['scripts/chapter5/pendulum_bug_oscillation_rotation_slow.ipynb', 'Transition from rotation to oscillation (and back).'],
+                    ['scripts/chapter5/mathieu_tongues.ipynb', 'STRUTT DIAGRAM (Parametric Resonance Tongues for Mathieu\'s Equation).'],
+                    ['scripts/chapter5/pinn_pendulum_gravity.ipynb', 'Using 2 hidden layer PINN to find planet gravity from pendulum angle measurements.'],
+                    ['scripts/chapter5/pinn_pendulum_damping.ipynb', 'Finding rusty pivot damping using 2 hidden layer PINN.'],
+                    ['scripts/chapter5/pinn_drop.ipynb', 'Discovering the trajectory of an object via 2 hidden layer PINN.'],
+                    ['scripts/chapter5/pinn_pendulum_period.ipynb', 'Discovering the period of a pendulum dropped from &theta;<sub>0</sub> = 150&deg; via a 2 hidden layer PINN.']
+                ]
+            },
+            {
+                title: 'Part III: Explorations — Chapter 6: Pendulum Explorations',
+                theme: 'purple',
+                scripts: [
+                    ['scripts/chapter6/velocity_hodograph.ipynb', 'Simple Pendulum Velocity Hodograph.'],
+                    ['scripts/chapter6/pendulum_jumping_cases_1_2.ipynb', 'Parametric Pumping and Active Damping of a pendulum via a jumping bug.'],
+                    ['scripts/chapter6/chaotic_1d_parallel_bug_explorer.ipynb', 'Exploration of the 1D parallel bug jump behavior using tools to diagnose chaotic and non chaotic behavior of the pendulum.'],
+                    ['scripts/chapter6/reservoir_1d_bug_lab.ipynb', 'The Temporal XOR Gate, Wave Physics — Turning a Sine Wave into a 90&deg;-Shifted Cosine AND a Double-Frequency Wave, Engineering Control — A 2-Step Nonlinear Echo Filter (Polynomial Memory Task) solved using 1D jump bug on a pendulum reservoir computer.']
+                ]
+            },
+            {
+                title: 'Part III: Explorations — Chapter 7: Chapter 6 Exercises',
+                theme: 'purple',
+                scripts: [
+                    ['scripts/chapter7/acceleration_hodograph.ipynb', 'Simple Pendulum Acceleration Hodograph.'],
+                    ['scripts/chapter7/pendulum_elevator_trajectories.ipynb', 'Pendulum Trajectories in an Accelerating Elevator.'],
+                    ['scripts/chapter7/pendulum_train_trajectories.ipynb', 'Pendulum Trajectories in a Horizontally Accelerating Train.'],
+                    ['scripts/chapter7/jumping_pendulum_energy_vs_time.ipynb', 'Jumping Pendulum Energy vs Time.'],
+                    ['scripts/chapter7/jumping_pendulum_return_maps.ipynb', 'Jumping Pendulum Return Map comparison.'],
+                    ['scripts/chapter7/jumping_pendulum_phase_space.ipynb', 'Jumping Pendulum Phase space.'],
+                    ['scripts/chapter7/jumping_pendulum_real_trajectories.ipynb', 'Jumping Pendulum Spatial Trajectories.'],
+                    ['scripts/chapter7/jumping_pendulum_soft_hard.ipynb', 'Jumping Pendulum Spatial Trajectories Soft vs Stiff Strings.'],
+                    ['scripts/chapter7/pendulum_jumping_bug_5_regimes.ipynb', 'Jumping Bug 5 motions.'],
+                    ['scripts/chapter7/mechanism_1_sawtooth_bug_explorer.ipynb', 'Chaos and the 8 Threshold-Switched Jumping Bug motions.'],
+                    ['scripts/chapter7/ballistic_2d_jump_simulation.ipynb', 'True 2D Ballistic Jumping Bug Simulation.'],
+                    ['scripts/chapter7/jumping_bug_chaos_dashboard.ipynb', '1D &amp; 2D Maps for Parallel and Ballistic Jumping Bugs Simulation.'],
+                    ['scripts/chapter7/reservoir_1d_physics_exercises_lab.ipynb', '1D bug reservoir computer exercises lab.']
+                ]
+            }
+        ];
+
+        // Reusable SVG icons for GitHub and Google Colab action buttons
+        const GITHUB_ICON = '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>';
+        const COLAB_ICON = '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 14H7.5v-1h9v1zm0-3H7.5v-1h9v1zm0-3H7.5v-1h9v1z"></path></svg>';
+
+        // Render all chapter headers and script rows cleanly
+        function renderDirectory() {
+            const tbody = document.getElementById('scripts-tbody');
+            if (!tbody) return;
+
+            let html = '';
+            for (const chapter of CHAPTERS) {
+                const t = THEMES[chapter.theme];
+                html += `
+                    <tr class="${t.row} chapter-header cursor-pointer select-none transition-colors" onclick="toggleChapter(this)">
+                        <td colspan="3" class="px-6 py-3 font-semibold ${t.text}">
+                            <div class="flex items-center justify-between">
+                                <span>${chapter.title}</span>
+                                <svg class="w-5 h-5 ${t.icon} chevron-icon transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </div>
+                        </td>
+                    </tr>`;
+
+                for (const [path, desc] of chapter.scripts) {
+                    html += `
+                    <tr class="hover:bg-slate-50 transition-colors">
+                        <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-brand-600 bg-slate-50 rounded-md mx-2 my-2 inline-block border border-slate-200">
+                            ${path}
+                        </td>
+                        <td class="px-6 py-4">
+                            ${desc}
+                        </td>
+                        <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
+                            <a href="${GITHUB_BASE}${path}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors" title="View on GitHub">
+                                ${GITHUB_ICON}
+                            </a>
+                            <a href="${COLAB_BASE}${path}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 hover:text-orange-700 transition-colors" title="Run in Google Colab">
+                                ${COLAB_ICON}
+                            </a>
+                        </td>
+                    </tr>`;
+                }
+            }
+            tbody.innerHTML = html;
+        }
+
         // Toggles the visibility of scripts immediately under a chapter header
         function toggleChapter(headerElement) {
-            // Rotate the chevron icon to point right when collapsed
             const icon = headerElement.querySelector('.chevron-icon');
             if (icon) {
                 icon.classList.toggle('-rotate-90');
             }
-            
-            // Loop through following rows and toggle 'hidden' until the next chapter header
             let nextRow = headerElement.nextElementSibling;
             while (nextRow && !nextRow.classList.contains('chapter-header')) {
                 nextRow.classList.toggle('hidden');
                 nextRow = nextRow.nextElementSibling;
             }
         }
+
+        // Build the table on load
+        renderDirectory();
     </script>
 </body>
 </html>
