@@ -89,7 +89,7 @@
 
     <!-- Subpage Hero Header -->
     <header class="relative bg-slate-950 overflow-hidden pt-16 pb-20 lg:pt-20 lg:pb-24">
-        <!-- Subtle ambient glow and grid matching index.html -->
+        <!-- Subtle ambient glow matching index.html -->
         <div class="absolute inset-0 overflow-hidden pointer-events-none">
             <div class="absolute -top-1/2 -right-1/4 w-[700px] h-[700px] rounded-full bg-brand-900/20 blur-3xl mix-blend-screen opacity-50"></div>
             <div class="absolute -bottom-1/2 -left-1/4 w-[600px] h-[600px] rounded-full bg-indigo-900/20 blur-3xl mix-blend-screen opacity-50"></div>
@@ -105,13 +105,13 @@
                     Online <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-blue-300">Resources &amp; Reference Guide</span>
                 </h1>
                 <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8">
-                    Downloadable mathematical reference PDFs, Python and Google Colab setup guides, and living errata for <em class="text-slate-200 not-italic font-medium">The Computational Pendulum</em>.
+                    Downloadable mathematical reference PDFs, the complete Python Code Appendix PDF, Google Colab setup guides, and living errata for <em class="text-slate-200 not-italic font-medium">The Computational Pendulum</em>.
                 </p>
 
                 <!-- Quick Jump Pills -->
                 <div class="flex flex-wrap gap-3">
                     <a href="#pdfs" class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-500 transition-colors">
-                        Reference PDFs
+                        Reference &amp; Code PDFs
                     </a>
                     <a href="#python-setup" class="inline-flex items-center gap-2 rounded-lg bg-slate-800 px-4 py-2.5 text-sm font-semibold text-slate-200 ring-1 ring-inset ring-slate-700 hover:bg-slate-700 hover:text-white transition-colors">
                         Python &amp; Colab Setup
@@ -127,20 +127,20 @@
     <!-- Main Content -->
     <main class="flex-grow">
 
-        <!-- Section 1: Reference Guide & Supplementary PDFs -->
+        <!-- Section 1: Reference Guide, Code Appendix & Supplementary PDFs -->
         <section id="pdfs" class="py-16 sm:py-20 bg-white border-b border-slate-200">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="mb-12">
                     <span class="text-brand-600 font-semibold tracking-wider uppercase text-xs">Downloadable PDFs</span>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-1 mb-3">Reference Guide &amp; Supplementary Notes</h2>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-1 mb-3">Reference Guide, Code Appendix &amp; Notes</h2>
                     <p class="text-slate-600 max-w-2xl">
-                        To keep the printed book compact and focused, the core math/physics lookup tables and extended supplementary derivations are hosted here as free PDF downloads.
+                        To keep the printed book compact and focused, the core math/physics lookup tables, formula cheat sheet, and complete Python Code Appendix are hosted here as free PDF downloads.
                     </p>
                 </div>
 
-                <!-- PDF Cards Grid -->
-                <!-- TIP: Upload your PDF files into a /pdfs/ folder in your GitHub Pages repository -->
-                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 2x2 Balanced PDF & Code Cards Grid -->
+                <!-- TIP: Keep reference-guide.pdf & formula-sheet.pdf in /pdfs/, and upload code.pdf in the repository root so https://pendulumswings.github.io/code.pdf resolves directly -->
+                <div class="grid md:grid-cols-2 gap-8">
 
                     <!-- Card 1: Featured Online Reference Guide -->
                     <article class="bg-slate-50 rounded-2xl p-7 border-2 border-brand-500/30 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
@@ -171,7 +171,6 @@
                             </ul>
                         </div>
                         <div class="flex flex-col sm:flex-row gap-2.5">
-                            <!-- Update href once you upload pdfs/reference-guide.pdf -->
                             <a href="pdfs/reference-guide.pdf" target="_blank" rel="noopener noreferrer"
                                 class="flex-1 inline-flex justify-center items-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-500 transition-colors">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -221,7 +220,47 @@
                         </div>
                     </article>
 
-                    <!-- Card 3: Code Directory Cross-Link -->
+                    <!-- Card 3: Complete Python Code Appendix (Root code.pdf referenced in the book) -->
+                    <article class="bg-slate-50 rounded-2xl p-7 border-2 border-brand-500/30 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="inline-flex items-center rounded-full bg-brand-100 px-2.5 py-0.5 text-xs font-semibold text-brand-900">
+                                    Code Appendix
+                                </span>
+                                <span class="text-xs font-mono text-slate-500">code.pdf</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Complete Python Code Appendix</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                                All Python simulation scripts, numerical solvers, and JAX machine-learning code referenced throughout the book—compiled into one searchable, printable PDF appendix.
+                            </p>
+                            <ul class="text-xs text-slate-600 space-y-1.5 mb-6">
+                                <li class="flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span>
+                                    Complete listings for Chapters 2–7 in one document
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span>
+                                    Ideal for offline reading, printing &amp; side-by-side study
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span>
+                                    Matches the direct <code class="font-mono text-[11px] text-slate-700">/code.pdf</code> appendix URL in the book
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-2.5">
+                            <!-- Upload code.pdf directly to the root of pendulumswings.github.io -->
+                            <a href="code.pdf" target="_blank" rel="noopener noreferrer"
+                                class="flex-1 inline-flex justify-center items-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-500 transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                                Download Code Appendix (PDF)
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Card 4: Interactive Code Directory Cross-Link -->
                     <article class="bg-slate-900 rounded-2xl p-7 border border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between text-white">
                         <div>
                             <div class="flex items-center justify-between mb-4">
@@ -232,8 +271,18 @@
                             </div>
                             <h3 class="text-xl font-bold text-white mb-2">Interactive Notebook Directory</h3>
                             <p class="text-sm text-slate-300 leading-relaxed mb-5">
-                                Looking for the runnable Python scripts, RK4/Verlet simulations, JAX PINN notebooks, and Reservoir Computing labs? Browse the full chapter-by-chapter Code Directory.
+                                Want to run the code right in your browser? Browse the full chapter-by-chapter directory of click-to-run Google Colab notebooks covering RK4/Verlet, JAX PINNs, chaos, and Reservoir Computing.
                             </p>
+                            <ul class="text-xs text-slate-300 space-y-1.5 mb-6">
+                                <li class="flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+                                    Zero local installation via Google Colab
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+                                    Organized by chapter, section &amp; exercise number
+                                </li>
+                            </ul>
                         </div>
                         <a href="scripts.html"
                             class="inline-flex justify-center items-center gap-2 rounded-xl bg-sky-500/20 px-4 py-2.5 text-sm font-semibold text-sky-300 ring-1 ring-inset ring-sky-400/40 hover:bg-sky-500/30 hover:text-white transition-colors">
@@ -360,6 +409,7 @@
             <div class="flex flex-wrap justify-center gap-6 text-sm text-slate-400 font-medium">
                 <a href="index.html#get-book" class="hover:text-white transition-colors">Get the Book</a>
                 <a href="https://leanpub.com/pendulumswings" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Leanpub</a>
+                <a href="https://www.amazon.com/dp/B0HXHN5ZXF" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Amazon</a>
                 <a href="resources.html" class="text-sky-400 hover:text-white transition-colors">Resources</a>
                 <a href="scripts.html" class="hover:text-white transition-colors">Code Directory</a>
                 <a href="index.html#contact" class="hover:text-white transition-colors">Contact</a>
